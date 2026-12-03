@@ -71,3 +71,16 @@ nav a.contact:hover {
     text-transform: uppercase;
     color: #6B1E40;
 }
+.login-btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 24px;
+  background: #8E1B4F;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.login-btn:hover {
+  background: #C2185B;
+}
