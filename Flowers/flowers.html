@@ -267,7 +267,7 @@
                         <span class="bouquet-price">180 EGP</span>
                     </div>
                     <p class="bouquet-desc">Soft pink roses, gerbera daisies, and pastel seasonal blooms.</p>
-                    <button class="order-btn">Select Bouquet</button>
+                   <button type="button" class="order-btn" onclick="orderBouquet('Mixed Garden', 180)">Select Bouquet</button>
                 </div>
             </article>
 
@@ -281,7 +281,8 @@
                         <span class="bouquet-price">200 EGP</span>
                     </div>
                     <p class="bouquet-desc">Peach gerbera, lavender petals, and delicate white chamomile.</p>
-                    <button class="order-btn">Select Bouquet</button>
+                    <button type="button" class="order-btn" onclick="orderBouquet('Pastel Dream', 200)">Select Bouquet</button>
+                 
                 </div>
             </article>
 
@@ -295,7 +296,8 @@
                         <span class="bouquet-price">160 EGP</span>
                     </div>
                     <p class="bouquet-desc">Bright yellow, pink, and crimson wildflowers in warm wrap.</p>
-                    <button class="order-btn">Select Bouquet</button>
+                    <button type="button" class="order-btn" onclick="orderBouquet('Spring Meadow', 160)">Select Bouquet</button>
+                    
                 </div>
             </article>
 
@@ -309,7 +311,8 @@
                         <span class="bouquet-price">220 EGP</span>
                     </div>
                     <p class="bouquet-desc">Romantic pink and ivory roses wrapped in pearl-edged tulle.</p>
-                    <button class="order-btn">Select Bouquet</button>
+                    
+                    <button type="button" class="order-btn" onclick="orderBouquet('Blush Tulle', 220)">Select Bouquet</button>
                 </div>
             </article>
 
@@ -323,7 +326,7 @@
                         <span class="bouquet-price">200 EGP</span>
                     </div>
                     <p class="bouquet-desc">Deep crimson and blush roses arranged in luxury dark wrap.</p>
-                    <button class="order-btn">Select Bouquet</button>
+                    <button type="button" class="order-btn" onclick="orderBouquet('Velvet Crimson', 200)">Select Bouquet</button>
                 </div>
             </article>
 
@@ -337,16 +340,23 @@
                         <span class="bouquet-price">150 EGP</span>
                     </div>
                     <p class="bouquet-desc">Fresh blush tulips paired with fragrant pink lilies.</p>
-                    <button class="order-btn">Select Bouquet</button>
+                    <button type="button" class="order-btn" onclick="orderBouquet('Pink Tulips', 150)">Select Bouquet</button>
                 </div>
             </article>
 
         </section>
-    </main>
 
     <footer class="footer">
         <p>© 2026 Wardetak. Crafted with love for flower lovers.</p>
     </footer>
+    <script>
+          function orderBouquet(name, price) {
+             localStorage.setItem("selectedBouquetName", name);
+             localStorage.setItem("selectedBouquetPrice", price);
+               window.location.href = "../checkout.html";
+            }
+    </script>
+</body>
 
 </body>
 </html>
