@@ -38,5 +38,8 @@ function formv() {
   }
 
   successMsg.innerHTML = "Account validated successfully";
+  setTimeout(() => {
+        window.location.href = "Flowers/flowers.html";
+    }, 800);
   return false;
 }

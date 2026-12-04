@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wardetak | Flowers & Bouquets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #fdf8f6;
+            --card-bg: #ffffff;
+            --primary-rose: #b85d6f;
+            --primary-dark: #3d262c;
+            --text-muted: #7d666c;
+            --accent-blush: #f4e4e7;
+            --border-soft: #eedadd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--primary-dark);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-soft);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-rose);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-rose);
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .page-header .subtitle {
+            display: inline-block;
+            background-color: var(--accent-blush);
+            color: var(--primary-rose);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .page-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .gallery-container {
+            max-width: 1150px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+        }
+
+        .bouquets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .bouquet-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(184, 93, 111, 0.06);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bouquet-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(184, 93, 111, 0.14);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 310px;
+            overflow: hidden;
+            background-color: var(--accent-blush);
+            position: relative;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .bouquet-card:hover .image-wrapper img {
+            transform: scale(1.06);
+        }
+
+        .card-content {
+            padding: 22px 24px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .title-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bouquet-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: 0.3px;
+        }
+
+        .bouquet-price {
+            background-color: var(--accent-blush);
+            color: var(--primary-rose);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .bouquet-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .order-btn {
+            margin-top: 8px;
+            padding: 10px 18px;
+            border: 1px solid var(--primary-rose);
+            background-color: transparent;
+            color: var(--primary-rose);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background-color: var(--primary-rose);
+            color: #ffffff;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 26px;
+            border-top: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background-color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+            .bouquets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .bouquets-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="logo">Wardetak<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="flowers.html" class="active">Flowers</a></li>
+            <li><a href="../login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <span class="subtitle">Handcrafted Arrangements</span>
+        <h1>Flowers & Bouquets</h1>
+        <p>Freshly arranged floral bouquets designed with soft colors and delicate wrapping for every special moment.</p>
+    </header>
+
+    <main class="gallery-container">
+        <section class="bouquets-grid">
+
+            <article class="bouquet-card">
+                <div class="image-wrapper">
+                    <img src="images/mixed-bouquet.jpg" alt="Mixed Garden Bouquet">
+                </div>
+                <div class="card-content">
+                    <div class="title-price-row">
+                        <h2 class="bouquet-name">Mixed Garden</h2>
+                        <span class="bouquet-price">180 EGP</span>
+                    </div>
+                    <p class="bouquet-desc">Soft pink roses, gerbera daisies, and pastel seasonal blooms.</p>
+                    <button class="order-btn">Select Bouquet</button>
+                </div>
+            </article>
+
+            <article class="bouquet-card">
+                <div class="image-wrapper">
+                    <img src="images/pastel-bouquet.jpg" alt="Pastel Dream Bouquet">
+                </div>
+                <div class="card-content">
+                    <div class="title-price-row">
+                        <h2 class="bouquet-name">Pastel Dream</h2>
+                        <span class="bouquet-price">200 EGP</span>
+                    </div>
+                    <p class="bouquet-desc">Peach gerbera, lavender petals, and delicate white chamomile.</p>
+                    <button class="order-btn">Select Bouquet</button>
+                </div>
+            </article>
+
+            <article class="bouquet-card">
+                <div class="image-wrapper">
+                    <img src="images/spring-bouquet.jpg" alt="Spring Meadow Bouquet">
+                </div>
+                <div class="card-content">
+                    <div class="title-price-row">
+                        <h2 class="bouquet-name">Spring Meadow</h2>
+                        <span class="bouquet-price">160 EGP</span>
+                    </div>
+                    <p class="bouquet-desc">Bright yellow, pink, and crimson wildflowers in warm wrap.</p>
+                    <button class="order-btn">Select Bouquet</button>
+                </div>
+            </article>
+
+            <article class="bouquet-card">
+                <div class="image-wrapper">
+                    <img src="images/pink-rose.jpg" alt="Blush Tulle Roses">
+                </div>
+                <div class="card-content">
+                    <div class="title-price-row">
+                        <h2 class="bouquet-name">Blush Tulle</h2>
+                        <span class="bouquet-price">220 EGP</span>
+                    </div>
+                    <p class="bouquet-desc">Romantic pink and ivory roses wrapped in pearl-edged tulle.</p>
+                    <button class="order-btn">Select Bouquet</button>
+                </div>
+            </article>
+
+            <article class="bouquet-card">
+                <div class="image-wrapper">
+                    <img src="images/rose-bouquet.jpg" alt="Velvet Crimson Bouquet">
+                </div>
+                <div class="card-content">
+                    <div class="title-price-row">
+                        <h2 class="bouquet-name">Velvet Crimson</h2>
+                        <span class="bouquet-price">200 EGP</span>
+                    </div>
+                    <p class="bouquet-desc">Deep crimson and blush roses arranged in luxury dark wrap.</p>
+                    <button class="order-btn">Select Bouquet</button>
+                </div>
+            </article>
+
+            <article class="bouquet-card">
+                <div class="image-wrapper">
+                    <img src="images/tulip.jpg" alt="Soft Pink Tulips">
+                </div>
+                <div class="card-content">
+                    <div class="title-price-row">
+                        <h2 class="bouquet-name">Pink Tulips</h2>
+                        <span class="bouquet-price">150 EGP</span>
+                    </div>
+                    <p class="bouquet-desc">Fresh blush tulips paired with fragrant pink lilies.</p>
+                    <button class="order-btn">Select Bouquet</button>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Wardetak. Crafted with love for flower lovers.</p>
+    </footer>
+
+</body>
+</html>
