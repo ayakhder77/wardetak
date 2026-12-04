@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Wardetak</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        .contact-page {
+            min-height: calc(100vh - 90px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-page h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #3d262c;
+            margin-bottom: 10px;
+        }
+
+        .contact-page > p {
+            color: #5a3e46;
+            margin-bottom: 24px;
+            font-size: 1rem;
+        }
+
+        .contact-info {
+            background-color: rgba(255, 255, 255, 0.92);
+            border: 1px solid #eedadd;
+            border-radius: 16px;
+            padding: 28px 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(61, 38, 44, 0.08);
+        }
+
+        .contact-info p {
+            margin: 0;
+            color: #3d262c;
+            font-size: 0.98rem;
+        }
+
+        .contact-info a {
+            color: #7a1c4b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="menu">
+            <a class="home" href="index.html">Home</a>
+            <a class="contact" href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <main class="contact-page">
+        <h1>Contact Us</h1>
+        <p>Reach out to us for custom bouquets, orders, or inquiries:</p>
+        <div class="contact-info">
+            <p><strong>Email:</strong> <a href="mailto:hello@wardetak.com">hello@wardetak.com</a></p>
+            <p><strong>Phone:</strong> <a href="tel:+201000000000">+20 100 000 0000</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/201000000000" target="_blank">Chat on WhatsApp</a></p>
+        </div>
+    </main>
+</body>
+</html>
