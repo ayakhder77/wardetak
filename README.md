@@ -28,4 +28,5 @@ wardetak/
 1. Clone the repository:
    ```bash
    git clone [https://github.com/ayakhder77/wardetak.git](https://github.com/ayakhder77/wardetak.git)
+   ```
 2. Open the project folder and double-click index.html (or run it using Live Server in VS Code).
